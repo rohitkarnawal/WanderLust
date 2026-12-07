@@ -1,99 +1,234 @@
 <% layout("/layouts/boilerplate") %>
-    
-    <div id="filters">
-        <div class="filter">
-           <div><i class="fa-solid fa-fire"></i></div>
-           <p>Trending</p> 
-        </div>
-        <div class="filter">
-           <div><i class="fa-solid fa-bed"></i></div>
-           <p>Rooms</p> 
-        </div>
-        <div class="filter">
-           <div><i class="fa-solid fa-mountain-city"></i></div>
-           <p>Iconic Cities</p> 
-        </div>
-        <div class="filter">
-           <div><i class="fa-solid fa-mountain"></i></div>
-           <p>Mountain</p> 
-        </div>
-        <div class="filter">
-           <div><i class="fa-brands fa-fort-awesome"></i></div>
-           <p>Castles</p> 
-        </div>
-        <div class="filter">
-           <div><i class="fa-solid fa-person-swimming"></i></i></div>
-           <p>Amazing pools</p> 
-        </div>
-        <div class="filter">
-           <div><i class="fa-solid fa-campground"></i></div>
-           <p>Camping</p> 
-        </div>
-        <div class="filter">
-           <div><i class="fa-solid fa-cow"></i></div>
-           <p>Farms</p> 
-        </div>
-        <div class="filter">
-           <div><i class="fa-regular fa-snowflake"></i></div>
-           <p>Arctic</p> 
-        </div>
-        <div class="filter">
-           <div><i class="fa-solid fa-igloo"></i></div>
-           <p>Domes</p> 
-        </div>
-        <div class="filter">
-           <div><i class="fa-solid fa-key"></i></div>
-           <p>New</p> 
-        </div>
-         
-        <div class="filter-icon">
-            <i class="fa-solid fa-sliders"></i>
-            <p>Filters</p>
-        </div>
 
-        <div class="tax-toggle ">
-            <div class="form-check form-switch form-check-reverse">
-  <input class="form-check-input" type="checkbox" id="switchCheckReverse">
-  <label class="form-check-label" for="switchCheckReverse">Display total after taxes</label>
+<%
+  const categories = [
+    { name: "All", icon: "fa-solid fa-compass" },
+    { name: "Trending", icon: "fa-solid fa-fire" },
+    { name: "Rooms", icon: "fa-solid fa-bed" },
+    { name: "Iconic Cities", icon: "fa-solid fa-mountain-city" },
+    { name: "Mountain", icon: "fa-solid fa-mountain" },
+    { name: "Castles", icon: "fa-brands fa-fort-awesome" },
+    { name: "Amazing pools", icon: "fa-solid fa-person-swimming" },
+    { name: "Camping", icon: "fa-solid fa-campground" },
+    { name: "Farms", icon: "fa-solid fa-cow" },
+    { name: "Arctic", icon: "fa-regular fa-snowflake" },
+    { name: "Domes", icon: "fa-solid fa-igloo" },
+    { name: "New", icon: "fa-solid fa-key" },
+  ];
+
+  const buildFilterUrl = (catName) => {
+    const params = new URLSearchParams();
+    if (catName && catName !== "All") params.set("category", catName);
+    if (searchQuery) params.set("q", searchQuery);
+    if (minPrice) params.set("minPrice", minPrice);
+    if (maxPrice) params.set("maxPrice", maxPrice);
+    if (sortBy) params.set("sort", sortBy);
+    const qs = params.toString();
+    return qs ? `/listings?${qs}` : "/listings";
+  };
+
+  const hasActiveFilter = Boolean(searchQuery || (selectedCategory && selectedCategory !== "All") || minPrice || maxPrice || sortBy);
+%>
+
+<!-- Category & Utility Filter Strip -->
+<div id="filters">
+  <% for (let cat of categories) { %>
+    <a
+      href="<%= buildFilterUrl(cat.name) %>"
+      class="filter <%= selectedCategory === cat.name ? 'active' : '' %>"
+    >
+      <div><i class="<%= cat.icon %>"></i></div>
+      <p><%= cat.name %></p>
+    </a>
+  <% } %>
+
+  <div class="filter-controls">
+    <button type="button" id="savedToggleBtn" class="saved-toggle-btn" title="Show wishlisted stays">
+      <i class="fa-solid fa-heart"></i>
+      <span>Saved (<span id="savedCountBadge">0</span>)</span>
+    </button>
+
+    <button
+      type="button"
+      class="filter-icon"
+      data-bs-toggle="modal"
+      data-bs-target="#filtersModal"
+    >
+      <i class="fa-solid fa-sliders"></i>
+      <p>Filters</p>
+    </button>
+
+    <div class="tax-toggle">
+      <div class="form-check form-switch form-check-reverse">
+        <input class="form-check-input" type="checkbox" id="switchCheckReverse" />
+        <label class="form-check-label" for="switchCheckReverse">Total incl. GST</label>
+      </div>
+    </div>
+  </div>
 </div>
-        </div>
+
+<% if (hasActiveFilter) { %>
+  <div class="active-filter-bar">
+    <div>
+      Showing <strong><%= allListings.length %></strong> <%= allListings.length === 1 ? "stay" : "stays" %>
+      <% if (searchQuery) { %> for "<strong><%= searchQuery %></strong>"<% } %>
+      <% if (selectedCategory && selectedCategory !== "All") { %> &middot; Category: <strong><%= selectedCategory %></strong><% } %>
+      <% if (minPrice || maxPrice) { %> &middot; Price: <strong>&#8377;<%= minPrice || '0' %> – <%= maxPrice ? '₹' + maxPrice : 'Any' %></strong><% } %>
     </div>
-    
+    <a href="/listings" class="btn btn-cream btn-sm">
+      <i class="fa-solid fa-rotate-left me-1"></i>Clear all
+    </a>
+  </div>
+<% } %>
 
-   <div class="row row-cols-2 row-cols-md-2 row-cols-lg-3 g-3">
-
-    <% for(let listing of allListings){ %>
-
-    <div class="col">
-        <a href="/listings/<%= listing._id %>" class="text-decoration-none text-dark">
-            <div class="card listing-card h-100">
-                <img src="<%= listing.image.url %>" class="card-img-top" style="height:15rem; object-fit:cover;">
-                 <div class="card-img-overlay"><i class="fa-regular fa-heart"></i></div>
-                <div class="card-body">
-                    <p class="card-text">
-                        <b><%= listing.title %></b><br>
-                        &#8377;<%= listing.price.toLocaleString("en-IN") %> /night
-                        <i class="tax-info">&nbsp; &nbsp; +18% GST</i>
-                    </p>
-                </div>
+<!-- Listings Grid -->
+<% if (allListings.length === 0) { %>
+  <div class="empty-state animate-fade-up">
+    <div class="mb-2" style="font-size: 2.2rem; color: var(--wl-strawberry);">
+      <i class="fa-regular fa-map"></i>
+    </div>
+    <h5 class="fw-bold">No matching stays found</h5>
+    <p class="text-muted mb-3">Try adjusting your search keywords, category, or price range.</p>
+    <a href="/listings" class="btn btn-strawberry">Reset all filters</a>
+  </div>
+<% } else { %>
+  <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4 mt-1">
+    <% allListings.forEach((listing, idx) => { %>
+      <%
+        const basePrice = Number(listing.price || 0);
+        const gstPrice = Math.round(basePrice * 1.18);
+      %>
+      <div
+        class="col listing-col"
+        data-listing-id="<%= listing._id %>"
+        style="animation-delay: <%= Math.min(idx * 45, 450) %>ms;"
+      >
+        <a href="/listings/<%= listing._id %>" class="d-block h-100">
+          <div class="card listing-card h-100">
+            <div class="card-img-wrap">
+              <img
+                src="<%= listing.image.url %>"
+                class="card-img-top"
+                alt="<%= listing.title %>"
+                loading="lazy"
+              />
+              <% if (listing.category && listing.category !== "Trending") { %>
+                <span class="card-badge-category"><%= listing.category %></span>
+              <% } %>
+              <button
+                type="button"
+                class="wishlist-btn"
+                data-listing-id="<%= listing._id %>"
+                aria-label="Save to wishlist"
+              >
+                <i class="fa-regular fa-heart"></i>
+              </button>
             </div>
+            <div class="card-body">
+              <div class="listing-title"><%= listing.title %></div>
+              <div class="listing-loc">
+                <i class="fa-solid fa-location-dot me-1" style="color: var(--wl-strawberry);"></i>
+                <%= listing.location %>, <%= listing.country %>
+              </div>
+              <div class="listing-price">
+                <span class="base-price-label">
+                  <strong>&#8377;<%= basePrice.toLocaleString("en-IN") %></strong> / night
+                </span>
+                <span class="tax-info">
+                  <strong>&#8377;<%= gstPrice.toLocaleString("en-IN") %></strong> / night (incl. 18% GST)
+                </span>
+              </div>
+            </div>
+          </div>
         </a>
+      </div>
+    <% }) %>
+  </div>
+<% } %>
+
+<!-- Empty state when Saved Stays filter has no favorites -->
+<div id="emptySavedState" class="empty-state" style="display: none;">
+  <div class="mb-2" style="font-size: 2rem; color: var(--wl-strawberry);">
+    <i class="fa-regular fa-heart"></i>
+  </div>
+  <h5 class="fw-bold">No saved stays yet</h5>
+  <p class="text-muted mb-0">Tap the heart icon on any property card to save your favorites here.</p>
+</div>
+
+<!-- Price & Sort Filters Modal -->
+<div class="modal fade" id="filtersModal" tabindex="-1" aria-labelledby="filtersModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <form action="/listings" method="GET">
+        <div class="modal-header border-bottom" style="border-color: var(--wl-skin-deep) !important;">
+          <h5 class="modal-title fw-bold" id="filtersModalLabel">
+            <i class="fa-solid fa-sliders me-2" style="color: var(--wl-strawberry);"></i>Filter & Sort Stays
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <% if (searchQuery) { %>
+            <input type="hidden" name="q" value="<%= searchQuery %>" />
+          <% } %>
+          <% if (selectedCategory && selectedCategory !== "All") { %>
+            <input type="hidden" name="category" value="<%= selectedCategory %>" />
+          <% } %>
+          <div class="row g-3 mb-3">
+            <div class="col-6">
+              <label for="minPriceInput" class="form-label">Min Price (&#8377;)</label>
+              <input
+                type="number"
+                min="0"
+                class="form-control"
+                id="minPriceInput"
+                name="minPrice"
+                value="<%= minPrice || '' %>"
+                placeholder="e.g. 500"
+              />
+            </div>
+            <div class="col-6">
+              <label for="maxPriceInput" class="form-label">Max Price (&#8377;)</label>
+              <input
+                type="number"
+                min="0"
+                class="form-control"
+                id="maxPriceInput"
+                name="maxPrice"
+                value="<%= maxPrice || '' %>"
+                placeholder="e.g. 5000"
+              />
+            </div>
+          </div>
+          <div class="mb-2">
+            <label for="sortSelect" class="form-label">Sort Listings</label>
+            <select class="form-select" id="sortSelect" name="sort">
+              <option value="" <%= !sortBy ? 'selected' : '' %>>Featured</option>
+              <option value="price_asc" <%= sortBy === 'price_asc' ? 'selected' : '' %>>Price: Low to High</option>
+              <option value="price_desc" <%= sortBy === 'price_desc' ? 'selected' : '' %>>Price: High to Low</option>
+              <option value="newest" <%= sortBy === 'newest' ? 'selected' : '' %>>Newest Added</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-footer border-top" style="border-color: var(--wl-skin-deep) !important;">
+          <a href="/listings" class="btn btn-cream">Reset</a>
+          <button type="submit" class="btn btn-strawberry">Apply Filters</button>
+        </div>
+      </form>
     </div>
-
-         <% } %>
-
+  </div>
 </div>
 
 <script>
-    let taxSwitch = document.getElementById("switchCheckReverse");
-    taxSwitch.addEventListener("click", () => {
-        let taxInfo = document.getElementsByClassName("tax-info");
-        for(info of taxInfo){
-            if(info.style.display != "inline"){
-            info.style.display = "inline";
-        } else {
-            info.style.display = "none";
-        }
-        }
-    })
+  const taxSwitch = document.getElementById("switchCheckReverse");
+  if (taxSwitch) {
+    taxSwitch.addEventListener("change", () => {
+      const showGst = taxSwitch.checked;
+      document.querySelectorAll(".base-price-label").forEach((el) => {
+        el.style.display = showGst ? "none" : "inline";
+      });
+      document.querySelectorAll(".tax-info").forEach((el) => {
+        el.style.display = showGst ? "inline" : "none";
+      });
+    });
+  }
 </script>

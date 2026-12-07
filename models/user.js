@@ -7,6 +7,16 @@ const userSchema = new Schema({
         type: String,
         required: true
     },
+    avatar: {
+        url: {
+            type: String,
+            default: "/images/avatars/avatar-1.svg",
+        },
+        filename: {
+            type: String,
+            default: "avatar-1",
+        },
+    },
 });
 
 userSchema.plugin(passportLocalMongoose);

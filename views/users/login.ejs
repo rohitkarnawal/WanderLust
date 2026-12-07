@@ -1,35 +1,56 @@
 <% layout("/layouts/boilerplate") %>
 
-<div class="row">
-    <h2 class="col-6 offset-3 mb-4">Login on Wanderlust</h2>
-  <div class="col-6 offset-3">
-    <form action="/login" method="post" class="needs-validation" novalidate>
-        <!-- Username -->
-      <div class="mb-3">
-        <label for="username" class="form-label">Username </label>
-        <input
-          name="username"
-          id="username"
-          type="text"
-          class="form-control"
-          required
-        />
-        
-      </div>
+<div class="row my-4">
+  <div class="col-lg-5 col-md-7 col-11 mx-auto">
+    <div class="form-panel">
+      <span class="hero-eyebrow mb-2">Welcome Back</span>
+      <h3 class="fw-bold mb-1">Log in to WanderLust</h3>
+      <p class="text-muted small mb-4">Access your listings, reviews, and saved stays.</p>
 
-      <!-- Password -->
-      <div class="mb-3">
-        <label for="password" class="form-label">Password </label>
-        <input
-          name="password"
-          id="password"
-          type="password"
-          class="form-control"
-          required
-        />
-        
+      <form action="/login" method="post" class="needs-validation" novalidate>
+        <div class="mb-3">
+          <label for="username" class="form-label">Username</label>
+          <input
+            name="username"
+            id="username"
+            type="text"
+            class="form-control"
+            placeholder="Enter your username"
+            required
+          />
+          <div class="invalid-feedback">Please enter your username.</div>
+        </div>
+
+        <div class="mb-4">
+          <label for="password" class="form-label">Password</label>
+          <div class="input-group">
+            <input
+              name="password"
+              id="password"
+              type="password"
+              class="form-control"
+              placeholder="Enter your password"
+              required
+            />
+            <button
+              class="btn btn-cream"
+              type="button"
+              data-toggle-password="password"
+              aria-label="Toggle password visibility"
+            >
+              <i class="fa-regular fa-eye"></i>
+            </button>
+          </div>
+          <div class="invalid-feedback">Please enter your password.</div>
+        </div>
+
+        <button class="btn signup w-100">Log in</button>
+      </form>
+
+      <div class="text-center mt-4 small text-muted">
+        New to WanderLust?
+        <a href="/signup" class="fw-bold" style="color: var(--wl-strawberry-dark);">Create an account</a>
       </div>
-      <button class="btn signup">Login</button>
-    </form>
+    </div>
   </div>
 </div>

@@ -1,9 +1,18 @@
 <% layout("/layouts/boilerplate") %>
-<body>
-  <br /><br />
-  <div class="row">
-   <div class="col-lg-6 col-md-8 col-sm-10 col-12 mx-auto">
-      <h3>Edit your Listing</h3>
+
+<%
+  const categoryOptions = [
+    "Trending", "Rooms", "Iconic Cities", "Mountain", "Castles",
+    "Amazing pools", "Camping", "Farms", "Arctic", "Domes", "New"
+  ];
+%>
+
+<div class="row">
+  <div class="col-lg-8 col-md-10 col-12 mx-auto">
+    <div class="form-panel">
+      <span class="hero-eyebrow mb-2">Update Stay</span>
+      <h3 class="fw-bold mb-4">Edit your Listing</h3>
+
       <form
         method="POST"
         action="/listings/<%= listing._id %>?_method=PUT"
@@ -11,55 +20,72 @@
         class="needs-validation"
         enctype="multipart/form-data"
       >
-        <!-- Title -->
         <div class="mb-3">
-          <label for="title" class="form-label">Title </label>
+          <label for="title" class="form-label">Title</label>
           <input
+            id="title"
             name="listing[title]"
             type="text"
             value="<%= listing.title %>"
             class="form-control"
             required
           />
-          <div class="valid-feedback">Title Looks good!</div>
+          <div class="valid-feedback">Title looks good!</div>
           <div class="invalid-feedback">Invalid title.</div>
         </div>
 
-        <!-- Description -->
         <div class="mb-3">
-          <label for="description" class="form-label">Description </label>
+          <label for="description" class="form-label">Description</label>
           <textarea
+            id="description"
             name="listing[description]"
-            id=""
+            rows="3"
             class="form-control"
             required
-          >
-    <%= listing.description %></textarea
-          >
+          ><%= listing.description %></textarea>
           <div class="invalid-feedback">Please enter a short description.</div>
         </div>
 
-        <!-- Image -->
         <div class="mb-3">
-          <img src="<%= orignalImageUrl %>" alt="" style="height: 150px; width: 250px;border-radius: 0px !important;">
-        </div>
-
-        <div class="mb-3">
-          <label for="image" class="form-label">Upload New Image </label>
-          <input
-            name="listing[image][url]"
-            type="file"
-            class="form-control"
+          <label class="form-label d-block">Current Image Preview</label>
+          <img
+            src="<%= orignalImageUrl %>"
+            alt="<%= listing.title %>"
+            style="height: 160px; width: 250px; object-fit: cover; border-radius: 0.9rem; border: 1px solid var(--wl-skin-deep);"
           />
         </div>
 
-        <div class="row">
-          <!-- Price -->
-          <div class="mb-3 col-md-4">
-            <label for="price" class="form-label">Price </label>
+        <div class="row g-3 mb-3">
+          <div class="col-md-7">
+            <label for="image" class="form-label">Upload New Image (optional)</label>
             <input
+              id="image"
+              name="listing[image][url]"
+              type="file"
+              accept=".png,.jpg,.jpeg"
+              class="form-control"
+            />
+          </div>
+          <div class="col-md-5">
+            <label for="category" class="form-label">Category</label>
+            <select id="category" name="listing[category]" class="form-select">
+              <% for (let cat of categoryOptions) { %>
+                <option value="<%= cat %>" <%= (listing.category || "Trending") === cat ? "selected" : "" %>>
+                  <%= cat %>
+                </option>
+              <% } %>
+            </select>
+          </div>
+        </div>
+
+        <div class="row g-3 mb-3">
+          <div class="col-md-4">
+            <label for="price" class="form-label">Price per night (&#8377;)</label>
+            <input
+              id="price"
               name="listing[price]"
               type="number"
+              min="0"
               value="<%= listing.price %>"
               class="form-control"
               required
@@ -67,10 +93,10 @@
             <div class="invalid-feedback">Price should be valid.</div>
           </div>
 
-          <!-- Country -->
-          <div class="mb-3 col-md-8">
-            <label for="country" class="form-label">Country </label>
+          <div class="col-md-8">
+            <label for="country" class="form-label">Country</label>
             <input
+              id="country"
               name="listing[country]"
               type="text"
               value="<%= listing.country %>"
@@ -81,10 +107,10 @@
           </div>
         </div>
 
-        <!-- Location -->
-        <div class="mb-3">
-          <label for="location" class="form-label">Location </label>
+        <div class="mb-4">
+          <label for="location" class="form-label">Location</label>
           <input
+            id="location"
             name="listing[location]"
             type="text"
             value="<%= listing.location %>"
@@ -93,10 +119,12 @@
           />
           <div class="invalid-feedback">Location should be valid.</div>
         </div>
-        <br />
-        <button class="btn btn-dark edit-btn">Edit</button>
+
+        <div class="d-flex gap-2">
+          <button class="btn edit-btn">Save Changes</button>
+          <a href="/listings/<%= listing._id %>" class="btn btn-cream">Cancel</a>
+        </div>
       </form>
-      <br /><br />
     </div>
   </div>
-</body>
+</div>

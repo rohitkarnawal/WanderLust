@@ -1,125 +1,179 @@
-<style>
-/* Search Button */
-.btn-search{
-    border: none;
-    border-radius: 3rem !important;
-    background-color: #fe424d;
-    color: #fff !important;
-    padding: 0.6rem 1.25rem;
-    min-width: 130px;
-    font-weight: 500;
-}
+<%
+  const currentAvatar = (currUser && currUser.avatar && currUser.avatar.url)
+    ? currUser.avatar.url
+    : "/images/avatars/avatar-1.svg";
+  const presets = typeof avatarPresets !== "undefined" ? avatarPresets : [
+    "/images/avatars/avatar-1.svg",
+    "/images/avatars/avatar-2.svg",
+    "/images/avatars/avatar-3.svg",
+    "/images/avatars/avatar-4.svg",
+    "/images/avatars/avatar-5.svg",
+    "/images/avatars/avatar-6.svg",
+  ];
+%>
 
-.btn-search i{
-    margin-right: 0.4rem;
-}
+<nav class="navbar navbar-expand-md sticky-top">
+  <div class="container">
+    <a class="navbar-brand brand-mark" href="/listings">
+      <i class="fa-regular fa-compass"></i>
+      <span>WanderLust</span>
+    </a>
 
-/* Search Input */
-.search{
-    border-radius: 3rem !important;
-    padding: 0.6rem 1.2rem;
-}
-
-/* Desktop */
-.search-form{
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-}
-
-.search-form .form-control{
-    margin-right: 0 !important;
-}
-
-@media (min-width:768px){
-
-    .search{
-        width: 20rem;
-    }
-
-    .btn-search{
-        width: auto;
-        height: 48px;
-    }
-
-}
-
-/* Mobile */
-@media (max-width:767px){
-
-    .navbar-collapse{
-        background: #fff;
-        margin-top: .75rem;
-        padding: 1rem;
-        border-radius: 1rem;
-        box-shadow: 0 8px 20px rgba(0,0,0,.12);
-    }
-
-    .search-form{
-        width:100%;
-        margin:1rem 0;
-        flex-direction:column;
-        align-items:stretch;
-        gap:.75rem;
-    }
-
-    .search-form .form-control,
-    .search-form .btn-search{
-        width:100%;
-        margin:0;
-    }
-
-    .search{
-        height:48px;
-    }
-
-    .btn-search{
-        height:48px;
-        padding:0.6rem 1rem;
-        font-size:.95rem;
-    }
-
-    .navbar-nav .nav-link{
-        padding:.6rem 0;
-    }
-}
-</style>
-
-<nav class="navbar navbar-expand-md bg-body-tertiary border-bottom sticky-top">
-  <div class="container-fluid">
-    <a class="navbar-brand" href="/listings"><i class="fa-regular fa-compass"></i></a>
     <button
-      class="navbar-toggler"
+      class="navbar-toggler border-0 shadow-none"
       type="button"
       data-bs-toggle="collapse"
       data-bs-target="#navbarNavAltMarkup"
-
+      aria-controls="navbarNavAltMarkup"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
     >
       <span class="navbar-toggler-icon"></span>
     </button>
+
     <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
-      <div class="navbar-nav">
+      <div class="navbar-nav ms-md-3">
         <a class="nav-link" href="/listings">Explore</a>
-       
       </div>
 
-<div class="navbar-nav ms-auto">
-  <form class="d-flex search-form" role="search">
-        <input class="form-control me-2 search" type="search" placeholder="Search destination" aria-label="Search"/>
-        <button class=" btn-search" type="submit"><i class="fa-solid fa-magnifying-glass"></i>Search</button>
-      </form>
-</div>
+      <div class="navbar-nav mx-md-auto my-2 my-md-0">
+        <form class="search-form" role="search" action="/listings" method="GET">
+          <input
+            class="form-control search"
+            type="search"
+            name="q"
+            value="<%= typeof searchQuery !== 'undefined' ? searchQuery : '' %>"
+            placeholder="Search destinations..."
+            aria-label="Search destination"
+          />
+          <button class="btn-search" type="submit">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <span>Search</span>
+          </button>
+        </form>
+      </div>
 
-      <div class="navbar-nav ms-auto">
-         <a class="nav-link" href="/listings/new">WanderLust new listing</a>
+      <div class="navbar-nav ms-md-auto align-items-md-center gap-2">
+        <a class="nav-link" href="/listings/new">
+          <i class="fa-solid fa-plus me-1"></i>Host a stay
+        </a>
+
         <% if (!currUser) { %>
-         <a class="nav-link " href="/signup"> <b>Sign up</b> </a>
-        <a class="nav-link" href="/login"><b>Log in</b></a>
-        <% } %>
-         <% if (currUser) { %>
-        <a class="nav-link" href="/logout"><b>Log out</b></a>
+          <a class="nav-link" href="/login">Log in</a>
+          <a class="nav-link nav-pill-cta" href="/signup">Sign up</a>
+        <% } else { %>
+          <div class="dropdown">
+            <button
+              class="profile-trigger-btn dropdown-toggle"
+              type="button"
+              id="profileDropdownBtn"
+              data-bs-toggle="dropdown"
+              data-bs-auto-close="outside"
+              aria-expanded="false"
+              title="Open profile menu"
+            >
+              <img src="<%= currentAvatar %>" alt="<%= currUser.username %>" class="nav-avatar-img" />
+              <span class="d-md-none ms-1 fw-semibold">@<%= currUser.username %></span>
+            </button>
+
+            <div class="dropdown-menu dropdown-menu-end wl-profile-popup" aria-labelledby="profileDropdownBtn">
+              <!-- Profile Header -->
+              <div class="wl-profile-header">
+                <img
+                  src="<%= currentAvatar %>"
+                  alt="<%= currUser.username %>"
+                  id="popupAvatarPreview"
+                  class="popup-avatar-img"
+                />
+                <div class="overflow-hidden">
+                  <div class="fw-bold text-truncate" style="font-size: 1rem;">@<%= currUser.username %></div>
+                  <div class="text-muted text-truncate" style="font-size: 0.8rem;"><%= currUser.email %></div>
+                </div>
+              </div>
+
+              <!-- Cute Anime Unisex Avatar Switcher -->
+              <div class="wl-avatar-section">
+                <div class="wl-avatar-label">
+                  <span>Choose cute anime avatar</span>
+                </div>
+
+                <form action="/profile/avatar" method="POST" enctype="multipart/form-data" id="presetAvatarForm">
+                  <input type="hidden" name="presetAvatar" id="presetAvatarInput" value="" />
+                  <div class="anime-avatar-grid">
+                    <% presets.forEach((src, i) => { %>
+                      <button
+                        type="button"
+                        class="anime-avatar-option <%= currentAvatar === src ? 'active' : '' %>"
+                        data-avatar-src="<%= src %>"
+                        title="Anime Avatar <%= i + 1 %>"
+                      >
+                        <img src="<%= src %>" alt="Anime avatar <%= i + 1 %>" />
+                      </button>
+                    <% }) %>
+                  </div>
+                </form>
+
+                <!-- Custom Photo Upload Form -->
+                <form action="/profile/avatar" method="POST" enctype="multipart/form-data" id="customAvatarForm" class="mt-2">
+                  <input
+                    type="file"
+                    name="avatar"
+                    id="customAvatarInput"
+                    accept=".png,.jpg,.jpeg"
+                    class="d-none"
+                  />
+                  <label for="customAvatarInput" class="btn btn-cream btn-sm w-100 wl-upload-avatar-btn">
+                    <i class="fa-regular fa-image me-1"></i>Upload custom photo
+                  </label>
+                </form>
+              </div>
+
+              <!-- Profile Actions & Logout -->
+              <div class="wl-profile-footer">
+                <a href="/listings/new" class="wl-popup-link">
+                  <i class="fa-solid fa-house-chimney-medical"></i>
+                  <span>Host a new listing</span>
+                </a>
+                <a href="/logout" class="wl-popup-logout">
+                  <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                  <span>Log out</span>
+                </a>
+              </div>
+            </div>
+          </div>
         <% } %>
       </div>
     </div>
   </div>
 </nav>
+
+<% if (currUser) { %>
+<script>
+  (() => {
+    const presetForm = document.getElementById("presetAvatarForm");
+    const presetInput = document.getElementById("presetAvatarInput");
+    const previewImg = document.getElementById("popupAvatarPreview");
+    const customInput = document.getElementById("customAvatarInput");
+    const customForm = document.getElementById("customAvatarForm");
+
+    document.querySelectorAll(".anime-avatar-option").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const src = btn.getAttribute("data-avatar-src");
+        if (previewImg) previewImg.src = src;
+        if (presetInput && presetForm) {
+          presetInput.value = src;
+          presetForm.submit();
+        }
+      });
+    });
+
+    if (customInput && customForm) {
+      customInput.addEventListener("change", () => {
+        if (customInput.files && customInput.files.length > 0) {
+          customForm.submit();
+        }
+      });
+    }
+  })();
+</script>
+<% } %>

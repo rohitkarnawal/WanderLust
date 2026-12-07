@@ -1,9 +1,19 @@
 <% layout("/layouts/boilerplate") %>
-<body>
-  <div class="row">
-    <div class="col-8 offset-2">
-      <br /><br />
-      <h3>Create a new Listing</h3>
+
+<%
+  const categoryOptions = [
+    "Trending", "Rooms", "Iconic Cities", "Mountain", "Castles",
+    "Amazing pools", "Camping", "Farms", "Arctic", "Domes", "New"
+  ];
+%>
+
+<div class="row">
+  <div class="col-lg-8 col-md-10 col-12 mx-auto">
+    <div class="form-panel">
+      <span class="hero-eyebrow mb-2">Host on WanderLust</span>
+      <h3 class="fw-bold mb-1">Create a new Listing</h3>
+      <p class="text-muted small mb-4">Add details and photos of your stay—location coordinates are geocoded automatically.</p>
+
       <form
         method="POST"
         action="/listings"
@@ -11,64 +21,76 @@
         class="needs-validation"
         enctype="multipart/form-data"
       >
-        <!-- Title -->
         <div class="mb-3">
-          <label for="title" class="form-label">Title </label>
+          <label for="title" class="form-label">Title</label>
           <input
+            id="title"
             name="listing[title]"
             type="text"
-            placeholder="Enter title"
+            placeholder="e.g. Sunlit Vanilla Villa in Goa"
             class="form-control"
             required
           />
-          <div class="valid-feedback">Title Looks good!</div>
-          <div class="invalid-feedback">Invalid title.</div>
+          <div class="valid-feedback">Title looks good!</div>
+          <div class="invalid-feedback">Please enter a title.</div>
         </div>
 
         <div class="mb-3">
-          <!-- Description -->
-          <label for="description" class="form-label">Description </label>
+          <label for="description" class="form-label">Description</label>
           <textarea
+            id="description"
             name="listing[description]"
-            id=""
+            rows="3"
+            placeholder="Describe the vibe, amenities, and surroundings..."
             class="form-control"
             required
           ></textarea>
           <div class="invalid-feedback">Please enter a short description.</div>
         </div>
 
-        
-        <div class="mb-3">
-           <!-- Image -->
-          <label for="image" class="form-label">Upload Image</label>
-          <input
-            name="listing[image][url]"
-            type="file"
-            
-            class="form-control"
-          />
+        <div class="row g-3 mb-3">
+          <div class="col-md-7">
+            <label for="image" class="form-label">Upload Image</label>
+            <input
+              id="image"
+              name="listing[image][url]"
+              type="file"
+              accept=".png,.jpg,.jpeg"
+              class="form-control"
+            />
+          </div>
+          <div class="col-md-5">
+            <label for="category" class="form-label">Category</label>
+            <select id="category" name="listing[category]" class="form-select">
+              <% for (let cat of categoryOptions) { %>
+                <option value="<%= cat %>"><%= cat %></option>
+              <% } %>
+            </select>
+          </div>
         </div>
 
-        <div class="row">
-          <div class="mb-3 col-md-4">
-            <!-- Price -->
-            <label for="price" class="form-label">Price</label>
+        <div class="row g-3 mb-3">
+          <div class="col-md-4">
+            <label for="price" class="form-label">Price per night (&#8377;)</label>
             <input
+              id="price"
               name="listing[price]"
-              placeholder="Enter price"
+              type="number"
+              min="0"
+              placeholder="1500"
               class="form-control"
               required
             />
             <div class="invalid-feedback">Price should be valid.</div>
           </div>
 
-          <div class="mb-3 col-md-8">
-            <!-- Country -->
+          <div class="col-md-8">
             <label for="country" class="form-label">Country</label>
             <input
+              id="country"
               name="listing[country]"
               type="text"
-              placeholder="Enter Country"
+              placeholder="e.g. India"
               class="form-control"
               required
             />
@@ -76,22 +98,24 @@
           </div>
         </div>
 
-        <div class="mb-3">
-          <!-- Location -->
-          <label for="location" class="form-label">Location</label>
+        <div class="mb-4">
+          <label for="location" class="form-label">City / Location</label>
           <input
+            id="location"
             name="listing[location]"
             type="text"
-            placeholder="Enter Location"
+            placeholder="e.g. Manali, Himachal Pradesh"
             class="form-control"
             required
           />
           <div class="invalid-feedback">Location should be valid.</div>
         </div>
-        <br /><br />
-        <button class="btn btn-dark add-btn">Add</button>
-        <br /><br />
+
+        <div class="d-flex gap-2">
+          <button class="btn add-btn">Publish Listing</button>
+          <a href="/listings" class="btn btn-cream">Cancel</a>
+        </div>
       </form>
     </div>
   </div>
-</body>
+</div>

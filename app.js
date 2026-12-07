@@ -42,8 +42,6 @@ main()
   });
 
 async function main() {
-  console.log(process.env.ATLASDB_URL);
-  console.log(dbUrl);
   await mongoose.connect(dbUrl);
 }
 
@@ -55,14 +53,14 @@ app.engine("ejs", ejsMate);
 app.use(express.static(path.join(__dirname, "/public")));
 
 const store = MongoStore.create({
-  mongoUrl : dbUrl,
+  mongoUrl: dbUrl,
   crypto: {
     secret: process.env.SECRET,
-    touchAfter: 24 * 3600, 
-  }
+  },
+  touchAfter: 24 * 3600,
 });
 
-store.on("error" , () => {
+store.on("error", (err) => {
   console.log("ERROR in Mongo session store", err);
 });
 
@@ -97,11 +95,20 @@ passport.use(new LocalStrategy(User.authenticate()));
 passport.serializeUser(User.serializeUser());
 passport.deserializeUser(User.deserializeUser());
 
-//Flash messages
+//Flash messages & shared view locals
 app.use((req, res, next) => {
   res.locals.success = req.flash("success");
   res.locals.error = req.flash("error");
   res.locals.currUser = req.user;
+  res.locals.searchQuery = req.query.q || "";
+  res.locals.avatarPresets = [
+    "/images/avatars/avatar-1.svg",
+    "/images/avatars/avatar-2.svg",
+    "/images/avatars/avatar-3.svg",
+    "/images/avatars/avatar-4.svg",
+    "/images/avatars/avatar-5.svg",
+    "/images/avatars/avatar-6.svg",
+  ];
   next();
 });
 
@@ -127,6 +134,7 @@ app.use((err, req, res, next) => {
   res.status(statusCode).render("error.ejs", { message });
 });
 
-app.listen(8080, () => {
-  console.log("Listening on port 8080");
+const port = process.env.PORT || 8080;
+app.listen(port, () => {
+  console.log(`Listening on port ${port}`);
 });

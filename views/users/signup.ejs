@@ -1,43 +1,71 @@
 <% layout("/layouts/boilerplate") %>
 
-<div class="row">
-    <h2 class="col-6 offset-3 mb-4">SignUp on Wanderlust</h2>
-  <div class="col-6 offset-3">
-    <form action="/signup" method="post" class="needs-validation" novalidate>
-      <div class="mb-3">
-        <label for="username" class="form-label">Username </label>
-        <input
-          name="username"
-          id="username"
-          type="text"
-          class="form-control"
-          required
-        />
-        <div class="valid-feedback">Looks good!</div>
+<div class="row my-4">
+  <div class="col-lg-5 col-md-7 col-11 mx-auto">
+    <div class="form-panel">
+      <span class="hero-eyebrow mb-2">Join WanderLust</span>
+      <h3 class="fw-bold mb-1">Create your account</h3>
+      <p class="text-muted small mb-4">Host unique stays and share authentic travel reviews.</p>
+
+      <form action="/signup" method="post" class="needs-validation" novalidate>
+        <div class="mb-3">
+          <label for="username" class="form-label">Username</label>
+          <input
+            name="username"
+            id="username"
+            type="text"
+            class="form-control"
+            placeholder="Choose a username"
+            required
+          />
+          <div class="valid-feedback">Looks good!</div>
+          <div class="invalid-feedback">Please choose a username.</div>
+        </div>
+
+        <div class="mb-3">
+          <label for="email" class="form-label">Email</label>
+          <input
+            name="email"
+            id="email"
+            type="email"
+            class="form-control"
+            placeholder="you@example.com"
+            required
+          />
+          <div class="invalid-feedback">Please enter a valid email address.</div>
+        </div>
+
+        <div class="mb-4">
+          <label for="password" class="form-label">Password</label>
+          <div class="input-group">
+            <input
+              name="password"
+              id="password"
+              type="password"
+              class="form-control"
+              placeholder="Create a strong password"
+              required
+            />
+            <button
+              class="btn btn-cream"
+              type="button"
+              data-toggle-password="password"
+              aria-label="Toggle password visibility"
+            >
+              <i class="fa-regular fa-eye"></i>
+            </button>
+          </div>
+          <div class="valid-feedback">Looks good!</div>
+          <div class="invalid-feedback">Please enter a password.</div>
+        </div>
+
+        <button class="btn signup w-100">Sign Up</button>
+      </form>
+
+      <div class="text-center mt-4 small text-muted">
+        Already have an account?
+        <a href="/login" class="fw-bold" style="color: var(--wl-strawberry-dark);">Log in</a>
       </div>
-      <div class="mb-3">
-        <label for="email" class="form-label">Email </label>
-        <input
-          name="email"
-          id="email"
-          type="text"
-          class="form-control"
-          required
-        />
-        <div class="valid-feedback"></div>
-      </div>
-      <div class="mb-3">
-        <label for="password" class="form-label">Password </label>
-        <input
-          name="password"
-          id="password"
-          type="password"
-          class="form-control"
-          required
-        />
-        <div class="valid-feedback">Looks good!</div>
-      </div>
-      <button class="btn signup">SignUp</button>
-    </form>
+    </div>
   </div>
 </div>

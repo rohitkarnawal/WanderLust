@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ECF7F2"/>
+      <stop offset="100%" stop-color="#D5EFE3"/>
+    </linearGradient>
+    <clipPath id="circ">
+      <circle cx="100" cy="100" r="98"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#circ)">
+    <rect width="200" height="200" fill="url(#bg)"/>
+    <circle cx="34" cy="40" r="14" fill="#FFFFFF" opacity="0.45"/>
+    <circle cx="168" cy="156" r="18" fill="#FFFFFF" opacity="0.35"/>
+
+    <!-- Back Hair -->
+    <ellipse cx="100" cy="90" rx="54" ry="56" fill="#6B6287"/>
+    <path d="M48 92 Q45 142 66 154 L134 154 Q155 142 152 92 Z" fill="#6B6287"/>
+
+    <!-- Neck & Outfit -->
+    <rect x="88" y="124" width="24" height="22" rx="8" fill="#FFE9DE"/>
+    <path d="M42 200 C44 154 68 140 100 140 C132 140 156 154 158 200 Z" fill="#4FA88B"/>
+    <path d="M84 140 Q100 154 116 140" fill="none" stroke="#3B8C71" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- Ears -->
+    <circle cx="54" cy="100" r="9" fill="#FFE9DE"/>
+    <circle cx="146" cy="100" r="9" fill="#FFE9DE"/>
+
+    <!-- Face -->
+    <path d="M56 88 C56 56 144 56 144 88 C144 122 126 138 100 138 C74 138 56 122 56 88 Z" fill="#FFE9DE"/>
+
+    <!-- Cute Anime Eyes -->
+    <ellipse cx="80" cy="98" rx="9" ry="11" fill="#4F4670"/>
+    <ellipse cx="120" cy="98" rx="9" ry="11" fill="#4F4670"/>
+    <circle cx="77" cy="94" r="3.4" fill="#FFFFFF"/>
+    <circle cx="117" cy="94" r="3.4" fill="#FFFFFF"/>
+    <circle cx="83" cy="103" r="1.8" fill="#FFFFFF" opacity="0.85"/>
+    <circle cx="123" cy="103" r="1.8" fill="#FFFFFF" opacity="0.85"/>
+    <path d="M70 90 Q80 84 89 90" fill="none" stroke="#6B6287" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M111 90 Q120 84 130 90" fill="none" stroke="#6B6287" stroke-width="2.6" stroke-linecap="round"/>
+
+    <!-- Rosy Blush -->
+    <ellipse cx="69" cy="111" rx="8" ry="4.2" fill="#FF8FA3" opacity="0.48"/>
+    <ellipse cx="131" cy="111" rx="8" ry="4.2" fill="#FF8FA3" opacity="0.48"/>
+
+    <!-- Smile -->
+    <path d="M93 117 Q100 123 107 117" fill="none" stroke="#9C5B5B" stroke-width="2.5" stroke-linecap="round"/>
+
+    <!-- Bangs / Front Hair -->
+    <path d="M48 88 C48 44 152 44 152 88 C142 70 126 66 116 80 C108 66 94 64 84 82 C74 66 58 70 48 88 Z" fill="#6B6287"/>
+    <path d="M72 58 Q100 50 128 58" fill="none" stroke="#8D84AB" stroke-width="4" stroke-linecap="round" opacity="0.65"/>
+
+    <!-- Accessory -->
+    
+        <path d="M48 96 C46 50 154 50 152 96" fill="none" stroke="#3B8C71" stroke-width="8" stroke-linecap="round"/>
+        <rect x="40" y="84" width="14" height="30" rx="7" fill="#4FA88B"/>
+        <rect x="146" y="84" width="14" height="30" rx="7" fill="#4FA88B"/>
+        
+  </g>
+</svg>

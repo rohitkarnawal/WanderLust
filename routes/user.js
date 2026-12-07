@@ -3,7 +3,10 @@ const router = express.Router();
 const User = require("../models/user.js");
 const WrapAsync = require("../utils/WrapAsync.js");
 const passport = require("passport");
-const { saveRedirectUrl } = require("../middleware.js");
+const multer = require("multer");
+const { storage } = require("../cloudConfig.js");
+const upload = multer({ storage });
+const { saveRedirectUrl, isLoggedIn } = require("../middleware.js");
 const userController = require("../controllers/users.js");
 
 //Sign up
@@ -28,5 +31,13 @@ router
 
   // Logout Route
 router.get("/logout", userController.logout);
+
+  // Update Profile Avatar
+router.post(
+  "/profile/avatar",
+  isLoggedIn,
+  upload.single("avatar"),
+  WrapAsync(userController.updateAvatar)
+);
 
 module.exports = router;
